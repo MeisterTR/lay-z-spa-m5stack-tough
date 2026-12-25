@@ -81,14 +81,14 @@ Die Steuerung läuft auf dem Gerät selbst und funktioniert auch ohne WLAN und o
 
 ## Einbau: Bedienteil ab, anschließen, fertig
 
-Der M5Stack kommt an denselben Stecker wie das alte Bedienteil. Ist er am Tisch fertig gebaut und eingerichtet, geht der Einbau schnell:
+Der M5Stack kommt an denselben Stecker wie das alte Bedienteil und bekommt von dort auch seinen Strom, ein eigenes Netzteil ist nicht nötig. Ist er am Tisch fertig gebaut und eingerichtet, geht der Einbau schnell:
 
 1. **Netzstecker ziehen** und das alte Bedienteil abstecken.
-2. **M5Stack anschließen**, alle Signale **über den Pegelwandler**:
+2. **M5Stack anschließen**, CLK, DATA und CS **über den Pegelwandler**:
 
    | Signal | Pin am Stecker | M5Stack Tough |
    |---|---|---|
-   | 5 V, nur für die 5-V-Seite des Pegelwandlers | 1 | – |
+   | 5 V, versorgt M5Stack und 5-V-Seite des Pegelwandlers | 1 | DC-Eingang (M12) |
    | GND | 2 | GND |
    | CLK | 3 | GPIO 13 |
    | DATA | 4 | GPIO 14 |

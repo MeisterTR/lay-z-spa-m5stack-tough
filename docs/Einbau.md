@@ -21,7 +21,7 @@ Die Pumpe gibt den Takt vor, der M5Stack antwortet. Das alte Bedienteil wird abg
 
 | Pin an der Pumpe | Signal | Pegelwandler | M5Stack Tough |
 |---|---|---|---|
-| 1 | 5 V | HV (Versorgung der 5-V-Seite) | siehe [Stromversorgung](#stromversorgung) |
+| 1 | 5 V | HV (Versorgung der 5-V-Seite) | DC-Eingang (M12), siehe [Stromversorgung](#stromversorgung) |
 | 2 | GND | GND, beide Seiten | GND |
 | 3 | CLK | HV1 ↔ LV1 | GPIO 13 (Port C) |
 | 4 | DATA, in beide Richtungen | HV2 ↔ LV2 | GPIO 14 (Port C) |
@@ -37,7 +37,12 @@ Port A ist nicht nutzbar: Seine Pins liegen außerhalb des Bereichs, den die sch
 
 ### Stromversorgung
 
-Der M5Stack Tough nimmt laut Hersteller **5 V über USB** oder **6 bis 24 V** über den Anschluss am Gehäuse. Die 5 V der Pumpe reichen für diesen Anschluss also nicht.
+Der M5Stack läuft an den **5 V der Pumpe** (Pin 1 und 2), ein eigenes Netzteil ist nicht nötig. So war das Testgerät einen Sommer lang in Betrieb.
+
+> [!NOTE]
+> Der Hersteller gibt für den DC-Eingang 6 bis 24 V an, 5 V liegen also unter der Vorgabe. Startet das Gerät nicht oder immer wieder neu, zuerst die Spannung am M5Stack messen.
+
+Zum Flashen per USB den M5Stack von der Pumpe trennen, damit nicht zwei Quellen gleichzeitig einspeisen.
 
 ## Erster Test
 
