@@ -2,6 +2,10 @@
   <img src="docs/banner.png" width="100%" alt="MeisterTR: Keine Probleme, sondern Lösungen.">
 </p>
 
+<p align="center">
+  <img src="logo.svg" width="180" alt="Logo: runder Whirlpool mit Dampf und Flamme">
+</p>
+
 <h1 align="center">Lay-Z-Spa Controller für M5Stack Tough</h1>
 
 <p align="center">
@@ -17,12 +21,14 @@
 </p>
 
 <p align="center">
+  <a href="https://www.paypal.com/paypalme/MeisterTR"><img src="https://img.shields.io/badge/%E2%98%95_Buy_me_a_coffee-PayPal-FFB02E?style=for-the-badge" alt="Buy me a coffee über PayPal"></a>
+</p>
+
+<p align="center">
   <img src="docs/geraet.png" width="300" alt="M5Stack Tough in der Hand: Wasser 25 Grad, Ziel 38, Pumpe, Heizung und Bubbles an">
   &nbsp;
   <img src="docs/web-start.png" width="272" alt="Weboberfläche: Wasser 34 Grad, Ziel 38, fertig in 2:28 Stunden, Verlauf über 24 Stunden">
 </p>
-
-> **English:** This firmware turns an M5Stack Tough (ESP32) into a full replacement for the control panel of a Bestway Lay-Z-Spa Miami 2021 (6-wire, S100101). You need the Tough and a bidirectional 5 V / 3.3 V level shifter. Touch UI, web UI and Home Assistant via MQTT discovery. The docs are in German, but the [wiring table](docs/Einbau.md#verdrahtung) needs no translation. Questions in English are welcome.
 
 ## Inhalt
 
@@ -30,10 +36,12 @@
 
 - [Was es kann](#was-es-kann)
 - [Sicherheit](#sicherheit)
+- [Einbau: Bedienteil ab, anschließen, fertig](#einbau-bedienteil-ab-anschließen-fertig)
 - [Passt es zu meinem Whirlpool?](#passt-es-zu-meinem-whirlpool)
 - [In vier Schritten nachbauen](#in-vier-schritten-nachbauen)
 - [So hängt alles zusammen](#so-hängt-alles-zusammen)
-- [Dank und Lizenz](#dank-und-lizenz)
+- [Kaffee ausgeben](#kaffee-ausgeben)
+- [Lizenz](#lizenz)
 
 **Ausführliche Anleitungen**
 
@@ -59,7 +67,7 @@
 | **Wasserwerte** | pH, Redox, Salz und mehr aus einem Blue Connect Go, direkt über Bluetooth |
 | **Fehlercodes** | E01 bis E13 im Klartext statt nur als Nummer |
 
-Die Steuerung läuft auf dem Gerät selbst und funktioniert auch ohne WLAN und ohne Home Assistant.
+Die Steuerung läuft auf dem Gerät selbst und funktioniert auch ohne WLAN und ohne Home Assistant. Alle Einzelheiten stehen unter [Funktionen im Detail](docs/Funktionen.md).
 
 ## Sicherheit
 
@@ -70,6 +78,25 @@ Die Steuerung läuft auf dem Gerät selbst und funktioniert auch ohne WLAN und o
 > - Der ESP32 verträgt nur 3,3 V, die Pumpe arbeitet mit 5 V. **Ohne Pegelwandler geht der M5Stack kaputt.**
 > - Weboberfläche und Funk-Update haben **kein Passwort**. Jeder in deinem WLAN kann die Heizung schalten und Software aufspielen. Das Gerät gehört in ein vertrauenswürdiges Netz und nie ins Internet.
 > - Die Wasserwerte sind Näherungen und kein Ersatz für einen Wassertest. Der Chlorwert ist nur aus dem Redoxwert geschätzt und **nicht zum Dosieren geeignet**.
+
+## Einbau: Bedienteil ab, anschließen, fertig
+
+Der M5Stack kommt an denselben Stecker wie das alte Bedienteil. Ist er am Tisch fertig gebaut und eingerichtet, geht der Einbau schnell:
+
+1. **Netzstecker ziehen** und das alte Bedienteil abstecken.
+2. **M5Stack anschließen**, alle Signale **über den Pegelwandler**:
+
+   | Signal | Pin am Stecker | M5Stack Tough |
+   |---|---|---|
+   | 5 V, nur für die 5-V-Seite des Pegelwandlers | 1 | – |
+   | GND | 2 | GND |
+   | CLK | 3 | GPIO 13 |
+   | DATA | 4 | GPIO 14 |
+   | CS | 5 | GPIO 26 |
+
+3. **Netzstecker einstecken.** Nach wenigen Sekunden steht die Wassertemperatur im Display.
+
+An der Pumpe selbst wird nichts umgebaut. Mehr dazu: [Hardware und Einbau](docs/Einbau.md#verdrahtung).
 
 ## Passt es zu meinem Whirlpool?
 
@@ -85,14 +112,14 @@ Die Jahreszahl allein sagt wenig. Entscheidend sind der Stecker und die Elektron
 
 **Du brauchst:** M5Stack Tough, einen bidirektionalen Pegelwandler mit mindestens drei Kanälen (zum Beispiel mit BSS138) und den passenden 6-poligen JST-SM-Stecker. Etwas Löten gehört dazu.
 
-1. **Flashen** am Tisch per USB mit [PlatformIO](https://platformio.org/) → [Anleitung](docs/Einrichtung.md#flashen)
+1. **Zusammenbauen:** Stecker und Pegelwandler verlöten → [Verdrahtung](docs/Einbau.md#verdrahtung)
+2. **Flashen** am Tisch per USB mit [PlatformIO](https://platformio.org/) → [Anleitung](docs/Einrichtung.md#flashen)
 
    ```powershell
    pio run -e m5stack-core2 -t upload
    ```
-2. **Einrichten:** Der Assistent startet von selbst, danach WLAN und MQTT eintragen → [Anleitung](docs/Einrichtung.md#erster-start)
-3. **Verdrahten** über den Pegelwandler → [Verdrahtung](docs/Einbau.md#verdrahtung)
-4. **Anschließen und testen** → [Erster Test](docs/Einbau.md#erster-test)
+3. **Einrichten:** Der Assistent startet von selbst, danach WLAN und MQTT eintragen → [Anleitung](docs/Einrichtung.md#erster-start)
+4. **Einbauen und testen** → [Erster Test](docs/Einbau.md#erster-test)
 
 ## So hängt alles zusammen
 
@@ -106,13 +133,19 @@ flowchart LR
     MQTT <--> HA["Home Assistant"]
 ```
 
-## Dank und Lizenz
+## Kaffee ausgeben
 
-**GPL-3.0**, siehe [LICENSE](LICENSE).
+Der Lay-Z-Spa Controller ist kostenlos und bleibt es. Wenn dir das Projekt hilft, freue ich mich über einen Kaffee:
 
-- Das Protokoll zur Pumpe beruht auf [WiFi-remote-for-Bestway-Lay-Z-SPA](https://github.com/visualapproach/WiFi-remote-for-Bestway-Lay-Z-SPA) von visualapproach und Mitwirkenden (GPL-3.0). Ohne deren Arbeit gäbe es dieses Projekt nicht.
-- Die Auswertung des Blue Connect Go folgt [BlueConnect](https://github.com/adamantivm/BlueConnect) von adamantivm und dem Fork von [fsedarkalex](https://github.com/fsedarkalex/BlueConnect) ([MIT](docs/LICENSE-BlueConnect.txt)).
+[![Buy me a coffee über PayPal](https://img.shields.io/badge/%E2%98%95_Buy_me_a_coffee-PayPal-FFB02E?style=for-the-badge)](https://www.paypal.com/paypalme/MeisterTR)
 
-Das Projekt hat nichts mit Bestway, Blue Riiot oder M5Stack zu tun. Die Namen gehören ihren Inhabern.
+## Lizenz
+
+GPL-3.0, siehe [LICENSE](LICENSE). Das Projekt baut auf der Arbeit anderer auf:
+
+- Protokoll zur Pumpe: [WiFi-remote-for-Bestway-Lay-Z-SPA](https://github.com/visualapproach/WiFi-remote-for-Bestway-Lay-Z-SPA) von visualapproach und Mitwirkenden (GPL-3.0)
+- Auswertung des Blue Connect Go: [BlueConnect](https://github.com/adamantivm/BlueConnect) von adamantivm und der Fork von [fsedarkalex](https://github.com/fsedarkalex/BlueConnect) ([MIT](docs/LICENSE-BlueConnect.txt))
+
+Mit Bestway, Blue Riiot und M5Stack hat das Projekt nichts zu tun, die Namen gehören ihren Inhabern.
 
 <sub>Das Foto zeigt eine frühere Version vom Mai 2026. Die Weboberfläche ist mit Testdaten aufgenommen.</sub>
