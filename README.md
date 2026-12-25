@@ -102,7 +102,7 @@ An der Pumpe selbst wird nichts umgebaut. Mehr dazu: [Hardware und Einbau](docs/
 
 | Modell | Stand |
 |---|---|
-| **Lay-Z-Spa Miami 2021, S100101, 6 Adern** | lief einen Sommer lang im Alltag |
+| **Lay-Z-Spa Miami 2021, S100101, 6 Adern** | lief mit Version 1.5.5 einen Sommer lang im Alltag. Version 1.6.0 ist noch nicht am Gerät getestet |
 | Andere Modelle mit 6 Adern | ungetestet. Manche Baureihen nutzen andere Tastencodes, siehe [Protokoll](docs/Protokoll.md#tastencodes) |
 | Ältere Modelle mit 4 Adern | im Code enthalten, aber **nie getestet**. Bitte nicht unbeaufsichtigt betreiben |
 
