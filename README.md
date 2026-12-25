@@ -124,7 +124,7 @@ Die Jahreszahl allein sagt wenig. Entscheidend sind der Stecker und die Elektron
 ## So hängt alles zusammen
 
 ```mermaid
-flowchart LR
+flowchart TD
     CIO["Pumpe mit Elektronik"] <-->|5 V| LS["Pegelwandler"]
     LS <-->|3,3 V| M5["M5Stack Tough"]
     BC["Blue Connect Go"] -.->|Bluetooth| M5
