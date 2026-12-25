@@ -1,0 +1,9 @@
+.pio/
+.vscode/
+Archiv/
+# leere PlatformIO-Vorlagen
+/include/
+/lib/
+# Test-Programm
+/test_pool*
+Thumbs.db
